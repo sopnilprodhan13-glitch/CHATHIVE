@@ -1,31 +1,32 @@
-name: Unpack ChatHive source
+name: Extract ChatHive project
 
 on:
   push:
     paths:
-      - ".import/chathive-part-*.b64"
+      - "ChatHive-GitHub-Ready.zip"
 
 permissions:
   contents: write
 
 jobs:
-  unpack:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Extract source files into repository root
+      - name: Extract project files into repository root
         run: |
           set -euo pipefail
-          mkdir -p .import/extracted
-          cat .import/chathive-part-*.b64 | base64 -d > .import/chathive-clean.tar.xz
-          tar -xJf .import/chathive-clean.tar.xz -C .import/extracted
-          cp -a .import/extracted/. .
-          rm -rf .import
+          if [ ! -f "ChatHive-GitHub-Ready.zip" ]; then
+            echo "Archive not present; nothing to extract."
+            exit 0
+          fi
+          unzip -oq "ChatHive-GitHub-Ready.zip" -d .
+          rm "ChatHive-GitHub-Ready.zip"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Upload ChatHive project source"
+            git commit -m "Add ChatHive project source files"
             git push
           fi
