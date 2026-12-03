@@ -1,9 +1,9 @@
-name: Extract ChatHive project
+name: Import ChatHive source ZIP
 
 on:
   push:
     paths:
-      - "ChatHive-GitHub-Ready.zip"
+      - "ChatHive.zip"
 
 permissions:
   contents: write
@@ -14,19 +14,26 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Extract project files into repository root
+      - name: Extract safe project files into the repository root
+        shell: bash
         run: |
           set -euo pipefail
-          if [ ! -f "ChatHive-GitHub-Ready.zip" ]; then
-            echo "Archive not present; nothing to extract."
-            exit 0
-          fi
-          unzip -oq "ChatHive-GitHub-Ready.zip" -d .
-          rm "ChatHive-GitHub-Ready.zip"
+          test -f ChatHive.zip
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          unzip -q ChatHive.zip -d "$tmp"
+          test -f "$tmp/index.html"
+          test -f "$tmp/js/app.js"
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='ChatHive.zip' \
+            "$tmp/" ./
+          rm -f ChatHive.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Add ChatHive project source files"
+            git commit -m "Update ChatHive source from uploaded ZIP"
             git push
           fi
