@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "ChatHive.zip"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,26 +15,44 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Extract new project files into repository root
+
+      - name: Extract project files into repository root
         shell: bash
         run: |
           set -euo pipefail
+
           test -f ChatHive.zip
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
-          unzip -q ChatHive.zip -d "$tmp/source"
-          test -f "$tmp/source/index.html"
-          test -f "$tmp/source/js/app.js"
-          rsync -a --delete \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='ChatHive.zip' \
-            "$tmp/source/" ./
+
+          unzip -q ChatHive.zip -d "$tmp/unpacked"
+
+          # Accept either files at ZIP root or one enclosing project folder.
+          if [ -f "$tmp/unpacked/index.html" ]; then
+            source_dir="$tmp/unpacked"
+          else
+            index_file="$(find "$tmp/unpacked" -mindepth 2 -maxdepth 3 -type f -name index.html -print -quit)"
+            test -n "$index_file"
+            source_dir="$(dirname "$index_file")"
+          fi
+
+          test -f "$source_dir/js/app.js"
+
+          # Remove old project files, preserving Git metadata and this workflow.
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name '.github' \
+            ! -name 'ChatHive.zip' \
+            -exec rm -rf -- {} +
+
+          cp -a "$source_dir/." ./
           rm -f ChatHive.zip
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update ChatHive source from new ZIP"
+            git commit -m "Update ChatHive source from uploaded ZIP"
             git push
           fi
