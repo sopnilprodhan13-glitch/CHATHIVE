@@ -1,0 +1,30 @@
+name: Unpack ChatHive source
+
+on:
+  push:
+    paths:
+      - ".import/chathive-clean.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract source files into repository root
+        run: |
+          set -euo pipefail
+          mkdir -p .import/extracted
+          unzip -q .import/chathive-clean.zip -d .import/extracted
+          cp -a .import/extracted/. .
+          rm -rf .import
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Upload ChatHive project source"
+            git push
+          fi
