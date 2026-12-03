@@ -1,0 +1,138 @@
+/* ==========================================================================
+   ChatHive Master Studio Design System Tokens
+   Luminous Porcelain Light & Obsidian Glass Dark Themes
+   ========================================================================== */
+
+:root {
+  /* Master Brand Palette */
+  --brand-orange-start: #FF5516;
+  --brand-orange-end: #FF8A2B;
+  --brand-gradient: linear-gradient(135deg, #FF5516 0%, #FF8A2B 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #EA4408 0%, #F26513 100%);
+  --electric-blue: #007AFF;
+  --electric-blue-soft: rgba(0, 122, 255, 0.11);
+  --online-green: #10B981;
+  --online-green-bg: rgba(16, 185, 129, 0.14);
+  --danger-red: #EF4444;
+  --danger-red-bg: rgba(239, 68, 68, 0.12);
+  --warning-amber: #F59E0B;
+  --warning-amber-bg: rgba(245, 158, 11, 0.14);
+
+  /* Light Surfaces & Aurora Canvas */
+  --bg-canvas: #F5F7FB;
+  --bg-warm-peach: #FFF5EC;
+  --bg-cool-slate: #EEF2F9;
+  --bg-app-backdrop:
+    radial-gradient(at 10% 8%, rgba(255, 102, 36, 0.10) 0px, transparent 42%),
+    radial-gradient(at 92% 14%, rgba(0, 122, 255, 0.10) 0px, transparent 40%),
+    radial-gradient(at 55% 94%, rgba(255, 154, 68, 0.08) 0px, transparent 45%),
+    #F3F6FB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-subtle: #F8FAFC;
+  --bg-rail: #0F172A;
+  --bg-input: #F1F4F9;
+  --bg-input-focus: #FFFFFF;
+  --bg-icon-tint: #FFF1E6;
+  --bg-bubble-peer: #FFFFFF;
+  --bg-bubble-me: linear-gradient(135deg, #FF5516 0%, #FF8225 100%);
+  --bg-hover: rgba(15, 23, 42, 0.045);
+  --bg-active-card: linear-gradient(135deg, rgba(255, 85, 22, 0.10) 0%, rgba(255, 138, 43, 0.06) 100%);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+
+  /* Ink & Typography */
+  --ink-primary: #0B1324;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --ink-subtle: #94A3B8;
+  --ink-on-accent: #FFFFFF;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: rgba(15, 23, 42, 0.13);
+  --border-accent: rgba(255, 85, 22, 0.34);
+
+  /* Ambient Studio Shadows */
+  --shadow-xs: 0 1px 3px rgba(11, 19, 36, 0.05);
+  --shadow-sm: 0 6px 18px -4px rgba(11, 19, 36, 0.06);
+  --shadow-md: 0 14px 36px -8px rgba(11, 19, 36, 0.09);
+  --shadow-lg: 0 28px 64px -16px rgba(11, 19, 36, 0.16);
+  --shadow-brand: 0 12px 28px -8px rgba(255, 85, 22, 0.45);
+  --shadow-blue: 0 12px 26px -8px rgba(0, 122, 255, 0.38);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-bn: 'Hind Siliguri', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Layout Dimensions */
+  --rail-width: 74px;
+  --sidebar-width: 344px;
+  --info-panel-width: 320px;
+  --header-height: 72px;
+  --bottom-nav-height: 68px;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-call: 90;
+  --z-toast: 100;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 380ms;
+}
+
+/* Obsidian Studio Dark Theme */
+[data-theme="dark"] {
+  --bg-canvas: #070B14;
+  --bg-warm-peach: #1C1412;
+  --bg-cool-slate: #0E1525;
+  --bg-app-backdrop:
+    radial-gradient(at 12% 10%, rgba(255, 85, 22, 0.14) 0px, transparent 44%),
+    radial-gradient(at 88% 12%, rgba(0, 122, 255, 0.14) 0px, transparent 42%),
+    #070B14;
+  --bg-surface: #0E1525;
+  --bg-surface-elevated: #151F34;
+  --bg-surface-subtle: #121B2E;
+  --bg-rail: #090E1A;
+  --bg-input: #172238;
+  --bg-input-focus: #1D2B46;
+  --bg-icon-tint: rgba(255, 85, 22, 0.16);
+  --bg-bubble-peer: #151F34;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active-card: linear-gradient(135deg, rgba(255, 85, 22, 0.18) 0%, rgba(255, 138, 43, 0.08) 100%);
+  --bg-glass: rgba(14, 21, 37, 0.82);
+
+  --electric-blue-soft: rgba(0, 122, 255, 0.2);
+  --online-green-bg: rgba(16, 185, 129, 0.2);
+  --danger-red-bg: rgba(239, 68, 68, 0.2);
+  --warning-amber-bg: rgba(245, 158, 11, 0.2);
+
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --ink-subtle: #64748B;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(255, 122, 40, 0.42);
+
+  --shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.52);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.68);
+}

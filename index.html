@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F26513" />
+  <meta name="description" content="ChatHive — Real-time chat, HD audio/video calls, and 4GB+ P2P & Cloud file transfer web app." />
+  <title>ChatHive — রিয়েল-টাইম চ্যাট, কল ও ৪ জিবি+ ফাইল ট্রান্সফার</title>
+
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       AUTH SCREEN (ChatHive Welcome + Social + Log In Using Email / Sign Up)
+       ===================================================================== -->
+  <main id="auth-screen" class="auth-screen">
+    <div class="auth-ambient-blob one" aria-hidden="true"></div>
+    <div class="auth-ambient-blob two" aria-hidden="true"></div>
+
+    <section class="auth-dual-stage" aria-label="Authentication">
+      <!-- Card 1: ChatHive Welcome + Social / Email Entry -->
+      <article id="auth-welcome-card" class="auth-card auth-welcome-card">
+        <div class="auth-wave-hero">
+          <div class="auth-wave-top">
+            <span class="pill-badge" style="background: rgba(255,255,255,0.22); color: #FFFFFF;">
+              ⚡ 4GB+ P2P &amp; HD Calls
+            </span>
+            <button type="button" class="icon-btn theme-toggle-btn auth-glass-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+              <span class="theme-icon">🌙</span>
+            </button>
+          </div>
+
+          <div class="auth-mascot-wrap">
+            <div class="auth-mascot-bubble">
+              <img src="./assets/icon.svg" alt="ChatHive Logo" />
+            </div>
+            <h1 class="auth-brand-title">ChatHive</h1>
+          </div>
+
+          <div class="auth-welcome-copy">
+            <h2>Welcome to ChatHive</h2>
+            <p class="bn-text">
+              Free messages, HD audio/video calls &amp; 4GB+ fast file sharing with your friends!
+            </p>
+            <div class="auth-hero-pills">
+              <span>⚡ 4GB+ P2P</span>
+              <span>🎥 HD WebRTC</span>
+              <span>🔔 Push Alerts</span>
+            </div>
+          </div>
+
+          <svg class="auth-wave-svg" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 Q200,48 400,0 L400,44 L0,44 Z"></path>
+          </svg>
+        </div>
+
+        <div class="auth-social-actions">
+          <button type="button" id="btn-login-facebook" class="social-pill-btn facebook">
+            <span class="social-icon">f</span>
+            <span>Continue with Facebook</span>
+          </button>
+
+          <button type="button" id="btn-login-google" class="social-pill-btn google">
+            <span class="social-icon">G</span>
+            <span>Continue with Google</span>
+          </button>
+
+          <button type="button" id="btn-continue-email" class="social-pill-btn email">
+            <span class="social-icon">✉</span>
+            <span>Continue with Email</span>
+          </button>
+
+          <div class="auth-demo-divider">
+            <span>cloud backend</span>
+          </div>
+
+          <button type="button" id="auth-cloud-setup-btn" class="btn btn-soft" style="width: 100%;">
+            ☁️ Connect Firebase &amp; Cloudflare R2
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: Log In Using Email & Custom Sign-Up -->
+      <article id="auth-email-card" class="auth-card auth-email-card">
+        <div class="auth-email-header">
+          <button type="button" id="auth-back-welcome-btn" class="icon-btn" title="Back to Welcome" aria-label="Back to Welcome">
+            ✕
+          </button>
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">
+              Login
+            </button>
+            <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false">
+              Sign Up
+            </button>
+          </div>
+          <button type="button" class="icon-btn theme-toggle-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+
+        <!-- Login Form ("Log In Using Email") -->
+        <form id="login-form" class="auth-form auth-login-clean" novalidate>
+          <div class="auth-form-heading">
+            <h2>Log In Using Email</h2>
+            <p class="field-hint bn-text">আপনার ইমেইল বা @username দিয়ে লগইন করুন</p>
+          </div>
+
+          <div class="pill-input-wrap">
+            <span class="pill-input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input
+              id="login-identifier"
+              type="text"
+              class="soft-input pill-field"
+              placeholder="Username or Email"
+              required
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="pill-input-wrap">
+            <span class="pill-input-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input
+              id="login-password"
+              type="password"
+              class="soft-input pill-field has-eye"
+              placeholder="Password"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" class="password-eye-btn" data-toggle-pass="login-password" aria-label="Show or hide password">👁️</button>
+          </div>
+
+          <div class="auth-row-between" style="padding: 0 4px;">
+            <label class="checkbox-label">
+              <input type="checkbox" id="login-remember" checked />
+              <span>Remember Me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px 20px; font-size: 0.96rem;">
+            Login
+          </button>
+
+          <div style="text-align: center; margin-top: 2px;">
+            <button type="button" id="forgot-password-btn" class="btn-sm" style="color: var(--ink-muted); font-weight: 600;">
+              Forgot Password?
+            </button>
+          </div>
+
+          <div class="auth-bottom-switch">
+            <span>Don't have account yet?</span>
+            <button type="button" id="goto-signup-link" class="auth-inline-link">Signup now</button>
+          </div>
+        </form>
+
+        <!-- Sign-up Form -->
+        <form id="signup-form" class="auth-form hidden" novalidate>
+          <div style="margin-bottom: 2px;">
+            <h2 style="font-size: 1.25rem; font-weight: 800;">Create ChatHive Account</h2>
+            <p class="field-hint bn-text">ইউনিক @username ও ফোন নাম্বার দিয়ে সাইন-আপ করুন</p>
+          </div>
+
+          <div class="photo-upload-row">
+            <div class="avatar" id="signup-avatar-preview">CH</div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 0.84rem; font-weight: 700;">প্রোফাইল ছবি আপলোড</div>
+              <div class="field-hint">PNG, JPG বা WEBP (অপশনাল)</div>
+            </div>
+            <label class="btn btn-soft btn-sm" for="signup-photo-input" style="cursor: pointer;">
+              ছবি বাছাই
+            </label>
+            <input id="signup-photo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signup-fullname">পুরো নাম (Full Name)</label>
+              <input id="signup-fullname" type="text" class="soft-input" placeholder="তানভীর আহমেদ" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="signup-username">
+                <span>ইউজারনেম</span>
+                <span id="username-status" class="field-hint">@handle</span>
+              </label>
+              <div class="input-with-prefix">
+                <span class="input-prefix">@</span>
+                <input id="signup-username" type="text" class="soft-input" placeholder="tanvir_dev" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signup-phone">ফোন নাম্বার (+880)</label>
+              <div class="input-with-prefix phone">
+                <span class="input-prefix">+880</span>
+                <input id="signup-phone" type="tel" class="soft-input" placeholder="1712345678" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="signup-address">ঠিকানা (Address)</label>
+              <input id="signup-address" type="text" class="soft-input" placeholder="ঢাকা, বাংলাদেশ" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="signup-email">ইমেইল (Email)</label>
+            <input id="signup-email" type="email" class="soft-input" placeholder="tanvir@example.com" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signup-password">পাসওয়ার্ড</label>
+              <div class="pill-input-wrap">
+                <input id="signup-password" type="password" class="soft-input has-eye" placeholder="কমপক্ষে ৬ অক্ষর" required />
+                <button type="button" class="password-eye-btn" data-toggle-pass="signup-password" aria-label="Show or hide password">👁️</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="signup-confirm">কনফার্ম পাসওয়ার্ড</label>
+              <div class="pill-input-wrap">
+                <input id="signup-confirm" type="password" class="soft-input has-eye" placeholder="পুনরায় লিখুন" required />
+                <button type="button" class="password-eye-btn" data-toggle-pass="signup-confirm" aria-label="Show or hide password">👁️</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+            নতুন অ্যাকাউন্ট তৈরি করুন
+          </button>
+
+          <div class="auth-bottom-switch" style="padding-top: 6px;">
+            <span>Already have an account?</span>
+            <button type="button" id="goto-login-link" class="auth-inline-link">Login</button>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MAIN 3-COLUMN WORKSPACE DASHBOARD
+       ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Column 0: Desktop Navigation Rail -->
+    <nav class="nav-rail" aria-label="Main Navigation">
+      <div class="rail-top">
+        <img src="./assets/icon.svg" alt="ChatHive" class="brand-logo" style="width: 42px; height: 42px;" />
+
+        <div class="rail-nav-group">
+          <button type="button" class="rail-btn active" data-nav="chats" title="Chats">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span id="badge-chats" class="rail-badge hidden">0</span>
+          </button>
+
+          <button type="button" class="rail-btn" data-nav="friends" title="Friends &amp; Requests">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="badge-friends" class="rail-badge hidden">0</span>
+          </button>
+
+          <button type="button" class="rail-btn" data-nav="calls" title="Calls History">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+
+          <button type="button" class="rail-btn" data-nav="transfers" title="4GB+ File Transfers">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="badge-transfers" class="rail-badge hidden">0</span>
+          </button>
+
+          <button type="button" class="rail-btn" data-nav="profile" title="Profile &amp; Settings">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" id="pwa-install-btn" class="rail-btn hidden" title="Install ChatHive App">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        </button>
+
+        <button type="button" class="rail-btn theme-toggle-btn" title="Switch Theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+
+        <button type="button" id="rail-logout-btn" class="rail-btn" title="Logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Column 1: Left Sidebar (Chats / Friends / Calls / Transfers / Profile) -->
+    <aside class="sidebar-panel" aria-label="Sidebar Directory">
+      <header class="sidebar-header">
+        <div class="sidebar-title-row">
+          <div>
+            <h2 id="sidebar-title" class="sidebar-title">Chats</h2>
+            <span id="mode-indicator" class="pill-badge orange" style="margin-top: 2px;">Local Live Sync</span>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button type="button" id="btn-enable-notifications" class="icon-btn" title="Enable Push Notifications &amp; Ringtone Sound">
+              <span id="notif-bell-icon">🔔</span>
+            </button>
+            <button type="button" id="quick-add-friend-btn" class="icon-btn" title="Find Friend by @username or Phone">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </button>
+            <button type="button" id="mobile-theme-btn" class="icon-btn theme-toggle-btn" title="Theme">
+              <span class="theme-icon">🌙</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            id="global-search-input"
+            type="text"
+            class="soft-input"
+            placeholder="সার্চ করুন @username, ফোন বা নাম..."
+          />
+          <button type="button" id="global-search-clear" class="search-clear-btn hidden" aria-label="Clear search">✕</button>
+        </div>
+
+        <div id="sidebar-subtabs" class="pill-tabs hidden"></div>
+      </header>
+
+      <div id="sidebar-list" class="sidebar-scroll"></div>
+    </aside>
+
+    <!-- Column 2: Active Chat Window & 4GB+ Drop Zone -->
+    <section id="chat-stage" class="chat-stage" aria-label="Conversation Stage">
+      <header id="chat-header" class="chat-header">
+        <div class="chat-header-left">
+          <button type="button" id="mobile-back-btn" class="icon-btn mobile-back-btn" aria-label="Back to list">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="avatar-wrap">
+            <div id="header-peer-avatar" class="avatar">CH</div>
+            <span id="header-peer-dot" class="status-dot offline"></span>
+          </div>
+          <div class="chat-peer-info">
+            <div id="header-peer-name" class="chat-peer-name">একটি চ্যাট নির্বাচন করুন</div>
+            <div id="header-peer-status" class="chat-peer-status">রিয়েল-টাইম মেসেজিং ও ৪জিবি+ শেয়ার</div>
+          </div>
+        </div>
+
+        <div class="chat-header-actions">
+          <button type="button" id="btn-audio-call" class="icon-btn blue-accent" title="Audio Call" aria-label="Audio Call">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+
+          <button type="button" id="btn-video-call" class="icon-btn blue-accent" title="Video Call" aria-label="Video Call">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </button>
+
+          <button type="button" id="btn-chat-search" class="icon-btn" title="Search in Chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+
+          <button type="button" id="btn-toggle-info" class="icon-btn" title="Chat Info &amp; Shared Media">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Pinned Message Banner -->
+      <div id="pinned-banner" class="chat-subbar pinned-banner hidden">
+        <div class="pinned-banner-text">
+          <span>📌</span>
+          <strong id="pinned-label">Pinned:</strong>
+          <span id="pinned-text"></span>
+        </div>
+        <div style="display: flex; gap: 6px;">
+          <button type="button" id="pinned-jump-btn" class="btn btn-soft btn-sm">দেখুন</button>
+          <button type="button" id="pinned-unpin-btn" class="icon-btn" style="width:28px;height:28px;" title="Unpin">✕</button>
+        </div>
+      </div>
+
+      <!-- In-Chat Search Bar -->
+      <div id="inchat-search-bar" class="chat-subbar hidden">
+        <input id="inchat-search-input" type="search" class="soft-input" placeholder="এই চ্যাটে মেসেজ খুঁজুন..." style="padding: 7px 14px;" />
+        <span id="inchat-search-count" class="field-hint" style="white-space: nowrap;">0 টি পাওয়া গেছে</span>
+        <button type="button" id="inchat-search-close" class="icon-btn" style="width:30px;height:30px;">✕</button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="messages-scroll" class="messages-scroll"></div>
+
+      <!-- Drag & Drop 4GB+ File Overlay -->
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="empty-chat-icon" style="margin: 0;">📦</div>
+        <h3 class="bn-text">যেকোনো ৪ জিবি+ ফাইল এখানে ছেড়ে দিন</h3>
+        <p class="field-hint bn-text">MP4, MKV, ZIP, PDF, PSD, APK — P2P 64KB চাংকিং ও Cloud রিসিউমেবল সাপোর্ট</p>
+      </div>
+
+      <!-- Message & 4GB+ File Composer -->
+      <footer id="composer-wrap" class="composer-wrap">
+        <div id="reply-preview-bar" class="reply-preview-bar hidden">
+          <div style="min-width: 0;">
+            <div id="reply-preview-author" style="font-weight: 700; color: var(--brand-orange-start);"></div>
+            <div id="reply-preview-text" class="field-hint" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+          </div>
+          <button type="button" id="reply-cancel-btn" class="icon-btn" style="width:28px;height:28px;">✕</button>
+        </div>
+
+        <div id="emoji-popover" class="emoji-popover hidden">
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+
+        <div class="composer-bar">
+          <input id="file-picker-input" type="file" multiple class="hidden" />
+          <button type="button" id="btn-attach-file" class="icon-btn" title="Attach File (Supports 4GB+)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+
+          <button type="button" id="btn-emoji-toggle" class="icon-btn" title="Emoji Picker">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </button>
+
+          <textarea
+            id="composer-input"
+            class="composer-input"
+            rows="1"
+            placeholder="মেসেজ লিখুন..."
+          ></textarea>
+
+          <div id="voice-recording-bar" class="voice-recording-bar hidden">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="rec-dot"></span>
+              <span id="voice-rec-timer" style="font-weight: 700; font-variant-numeric: tabular-nums;">00:00</span>
+              <span class="field-hint bn-text">ভয়েস রেকর্ড হচ্ছে...</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="voice-cancel-btn" class="btn btn-ghost btn-sm">বাতিল</button>
+              <button type="button" id="voice-send-btn" class="btn btn-primary btn-sm">পাঠান</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-voice-record" class="icon-btn" title="Record Voice Note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+
+          <button type="button" id="btn-send-msg" class="btn btn-primary" style="padding: 10px 18px;" title="Send Message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Column 3: Right Info Panel & Shared Gallery -->
+    <aside id="info-panel" class="info-panel" aria-label="Contact Info and Shared Files">
+      <header class="sidebar-header" style="flex-direction: row; align-items: center; justify-content: space-between;">
+        <h3 style="font-size: 1rem; font-weight: 800;">Contact &amp; Shared</h3>
+        <button type="button" id="btn-close-info" class="icon-btn" style="width: 34px; height: 34px;" title="Close Panel">✕</button>
+      </header>
+      <div id="info-scroll" class="info-scroll"></div>
+    </aside>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="bottom-nav-btn active" data-nav="chats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chats</span>
+        <span id="mbadge-chats" class="rail-badge hidden">0</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="friends">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Friends</span>
+        <span id="mbadge-friends" class="rail-badge hidden">0</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="calls">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Calls</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="transfers">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Transfers</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-nav="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       INCOMING CALL MODAL
+       ===================================================================== -->
+  <div id="incoming-call-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align: center; align-items: center;">
+      <div class="pulse-ring">
+        <div id="incoming-caller-avatar" class="avatar avatar-lg">CH</div>
+      </div>
+      <div>
+        <span id="incoming-call-type-badge" class="pill-badge blue">HD Video Call</span>
+        <h3 id="incoming-caller-name" style="margin-top: 8px; font-size: 1.25rem;">Unknown</h3>
+        <p class="field-hint bn-text">কল আসছে... গ্রহণ করতে Accept চাপুন</p>
+      </div>
+      <div style="display: flex; gap: 14px; width: 100%; justify-content: center; margin-top: 8px;">
+        <button type="button" id="incoming-decline-btn" class="btn btn-danger" style="flex: 1;">Decline</button>
+        <button type="button" id="incoming-accept-btn" class="btn btn-primary" style="flex: 1; background: var(--online-green);">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ACTIVE CALL OVERLAY (Fullscreen + Picture-in-Picture)
+       ===================================================================== -->
+  <section id="active-call-overlay" class="call-overlay hidden" aria-label="Active Call">
+    <div class="call-top-bar">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="pill-badge online"><span class="status-dot"></span> Encrypted WebRTC</span>
+        <span id="call-duration-timer" style="font-weight: 700; font-variant-numeric: tabular-nums;">00:00</span>
+      </div>
+      <button type="button" id="call-pip-toggle" class="call-ctrl-btn" style="width: 38px; height: 38px;" title="Minimize / Maximize PiP">
+        ⛶
+      </button>
+    </div>
+
+    <div class="call-stage">
+      <video id="remote-video-el" class="remote-video hidden" autoplay playsinline></video>
+      <div id="call-avatar-stage" class="call-avatar-stage">
+        <div class="pulse-ring">
+          <div id="call-peer-avatar" class="avatar avatar-lg">CH</div>
+        </div>
+        <h3 id="call-peer-name">Calling...</h3>
+        <p id="call-status-text" style="color: #CBD5E1; font-size: 0.9rem;">সংযোগ স্থাপন হচ্ছে...</p>
+      </div>
+      <video id="local-video-el" class="local-video-pip hidden" autoplay muted playsinline></video>
+    </div>
+
+    <div class="call-controls">
+      <button type="button" id="call-mute-btn" class="call-ctrl-btn" title="Mute / Unmute Mic">🎤</button>
+      <button type="button" id="call-cam-btn" class="call-ctrl-btn" title="Camera On / Off">📷</button>
+      <button type="button" id="call-switch-cam-btn" class="call-ctrl-btn" title="Switch Front/Back Camera">🔄</button>
+      <button type="button" id="call-screen-btn" class="call-ctrl-btn" title="Share Screen">🖥️</button>
+      <button type="button" id="call-end-btn" class="call-ctrl-btn end-call" title="End Call">📞</button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       GENERIC MODAL (Forward, Edit, Forgot Password, R2 Config) & LIGHTBOX
+       ===================================================================== -->
+  <div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="generic-modal-title" style="font-size: 1.08rem; font-weight: 800;">Modal</h3>
+        <button type="button" id="generic-modal-close" class="icon-btn" style="width: 34px; height: 34px;">✕</button>
+      </div>
+      <div id="generic-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="media-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <div style="display: flex; width: 100%; justify-content: space-between; align-items: center; color: #FFFFFF;">
+        <span id="lightbox-caption" style="font-weight: 600;">Preview</span>
+        <button type="button" id="lightbox-close-btn" class="icon-btn">✕</button>
+      </div>
+      <div id="lightbox-stage"></div>
+    </div>
+  </div>
+
+  <script src="./js/peerjs.min.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

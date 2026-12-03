@@ -1,0 +1,7 @@
+node_modules/
+push-server/node_modules/
+push-server/data/
+.env
+.env.*
+.DS_Store
+Thumbs.db

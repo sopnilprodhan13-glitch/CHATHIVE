@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: chathive-push-server
+    runtime: node
+    rootDir: push-server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 4000
+      - key: ALLOWED_ORIGINS
+        value: "*"

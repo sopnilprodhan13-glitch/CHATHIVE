@@ -1,0 +1,13 @@
+{
+  "name": "chathive-push-server",
+  "version": "1.0.0",
+  "description": "ChatHive Web Push (VAPID) Notification Server for PC & Mobile PWA",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
